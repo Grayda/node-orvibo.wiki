@@ -6,9 +6,11 @@ Reviews of the Android app are [mostly negative](https://play.google.com/store/a
 
 The protocol has changed a fair bit compared to the S10 / S20 and AllOne devices:
 
-* The header has remained similar, still requiring `6864` and a two bytes for packet length, but the command ID no longer follows (instead, it's a protocol type identifier, which seems to be "pk").
+* The header has remained similar, still requiring `6864` and a two bytes for packet length, but the command ID no longer follows (instead, it's a protocol type identifier, which seems to be "pk" or "dk").
 * The last parts of the message are AES encrypted, and when decrypted, are JSON.
 * The private key for decrypting messages is stored in the Kepler APK. Final versions of the code will require you to extract your own key due to legal reasons
 * All communication takes place on port 9999
 * MAC address is no longer present in the message. Seems to have been replaced by UID and serial number
+* Serial number, which is present in almost (?) all messages (in the JSON part), is the current time, in milliseconds, with the first four digits removed. So if the current time in milliseconds is `1458392506765`, the Serial would be `392506765`
+* UID seems to be based on Java's `HashSet()`, though my Java knowledge is spotty at best. I need to confirm this, but the Kepler might generate its own hash and send that to the client, and expect the client to use that hash until further notice.
 
