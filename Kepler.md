@@ -13,4 +13,4 @@ The protocol has changed a fair bit compared to the S10 / S20 and AllOne devices
 * MAC address is no longer present in the message. Seems to have been replaced by UID and serial number
 * Serial number, which is present in almost (?) all messages (in the JSON part), is the current time, in milliseconds, with the first four digits removed. So if the current time in milliseconds is `1458392506765`, the Serial would be `392506765`
 * UID seems to be based on Java's `HashSet()`, though my Java knowledge is spotty at best. I need to confirm this, but the Kepler might generate its own hash and send that to the client, and expect the client to use that hash until further notice.
-
+* Some of the data is CRC'd, though working backwards to find out what is CRC'd (I suspect it's a context object, and possibly some JSON) is a nightmare. The CRC'd data seems to vary, so I believe it has something to do with the Serial, which is time based.
